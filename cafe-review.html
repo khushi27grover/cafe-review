@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CafeReview: Discover &amp; Review Cafés</title>
+<style>
+:root{--bg:#fbf7f2;--card:#fff;--ink:#33261b;--muted:#7d6b5c;--accent:#d2b08c;--accent-ink:#33261b;--accent-text:#8a5d3b;--line:#eadfd3;--star:#d9a21b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1511;--card:#271e18;--ink:#f4ebe1;--muted:#b6a595;--accent:#c9a27e;--accent-ink:#1c1511;--accent-text:#dcb88f;--line:#3b2f26;--star:#f0b940}}
+:root[data-theme="dark"]{--bg:#1c1511;--card:#271e18;--ink:#f4ebe1;--muted:#b6a595;--accent:#c9a27e;--accent-ink:#1c1511;--accent-text:#dcb88f;--line:#3b2f26;--star:#f0b940}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:10px 14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.15rem;margin-right:auto;cursor:pointer}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:.95rem;cursor:pointer}
+nav a.on{background:var(--accent);color:var(--accent-ink)}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,h3{margin:0 0 8px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+button{cursor:pointer;background:var(--accent);color:var(--accent-ink);border:0;font-weight:600;width:auto}
+button.ghost{background:transparent;color:var(--accent-text);border:1px solid var(--accent)}
+button.icon{background:transparent;color:var(--ink);padding:6px 10px;border:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,var(--accent),var(--card));border:1px solid var(--line);border-radius:18px;padding:34px 22px;text-align:center;margin-bottom:22px}
+.hero h1{font-size:2rem}.hero p{color:var(--muted);margin:0 0 14px}
+.hero .s{display:flex;gap:8px;max-width:460px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--accent-text)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card{display:flex;flex-direction:column;gap:6px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.em{font-size:2rem}
+.heart{background:transparent;color:var(--accent-text);font-size:1.4rem;padding:0 4px;border:0}
+.meta{color:var(--muted);font-size:.9rem}
+.stars{color:var(--star);letter-spacing:2px}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin:2px 4px 0 0}
+.panel{margin-bottom:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.rank{font-size:1.3rem;width:34px}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.auth{max-width:380px;margin:20px auto}
+form{display:grid;gap:10px}
+.err{color:#b3402a;min-height:1.2em;font-size:.9rem}
+a.l{color:var(--accent-text);cursor:pointer;text-decoration:underline}
+.cv{width:100%;height:120px;object-fit:cover;border-radius:10px}.av{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;vertical-align:middle;margin-right:6px}.av.big{width:84px;height:84px;font-size:2rem;margin:0}.open{color:#3d8b4f}.shut{color:#b3402a}table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-bottom:1px dashed var(--line);text-align:left}.win{font-weight:700;color:var(--accent-text)}.sm{padding:4px 10px;font-size:.85rem}.bar{height:8px;background:var(--line);border-radius:9px;margin:6px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}#qr,#hqr{display:inline-block;padding:8px;background:#fff;border-radius:10px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;display:none;z-index:20}
+</style>
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div id="toast"></div>
+<script>
+const base=[
+{id:1,e:"☕",n:"Brew & Bite",a:"Andheri",d:"A cozy corner known for great cold coffee",m:[["Cold Coffee",150,"Beverage"],["Veg Sandwich",120,"Veg"],["Brownie",130,"Dessert"]]},
+{id:2,e:"🍵",n:"The Chai Corner",a:"Thane",d:"Affordable chai and snacks",m:[["Masala Chai",40,"Beverage"],["Vada Pav",30,"Veg"],["Egg Sandwich",80,"Non Veg"]]},
+{id:3,e:"🍰",n:"Café Mocha",a:"Bandra",d:"Stylish café with premium coffee and desserts",m:[["Cappuccino",220,"Beverage"],["Chicken Wrap",250,"Non Veg"],["Cheesecake",280,"Dessert"]]},
+{id:4,e:"🥗",n:"Green Leaf Café",a:"Borivali",d:"Healthy bites and fresh teas",m:[["Green Tea",90,"Beverage"],["Paneer Wrap",140,"Veg"],["Fruit Salad",110,"Dessert"]]},
+{id:5,e:"🍕",n:"Spice & Slice",a:"Dadar",d:"Pizzas, wraps and cold drinks",m:[["Margherita Pizza",199,"Veg"],["Chicken Pizza",249,"Non Veg"],["Iced Tea",90,"Beverage"]]},
+{id:6,e:"🧁",n:"Sweet Tooth",a:"Powai",d:"A paradise for dessert lovers",m:[["Chocolate Shake",160,"Beverage"],["Waffle",140,"Dessert"],["Donut",70,"Dessert"]]}];
+const D=864e5,now=Date.now();
+const seed=[[1,"Priya",5,"Best cold coffee!",6],[1,"Aditya",4,"Cozy place",5],[2,"Sneha",4,"Very affordable",4],[3,"Karan",5,"Great ambience",3],[3,"Pooja",3,"A bit expensive",2],[4,"Meera",4,"Healthy options",2],[5,"Priya",4,"Good pizza",1],[5,"Dev",4,"Quick service",1],[6,"Nisha",5,"Loved the waffles!",0]].map((x,i)=>({id:"s"+i,c:x[0],u:x[1],r:x[2],t:x[3],ts:now-x[4]*D}));
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let users=ld("cr_users",{}),me=ld("cr_me",null),extra=ld("cr_reviews",[]),favs=ld("cr_favs",{}),votes=ld("cr_votes",{}),editing=null,newImg="",stack=[];
+const HR={1:[8,23],2:[6,22],3:[10,24],4:[8,21],5:[11,23],6:[12,24]};base.forEach(c=>c.h=HR[c.id]);
+let cafes=base.concat(ld("cr_cafes",[]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/-_-/g,"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const all=()=>seed.concat(extra),cr=id=>all().filter(x=>x.c===id),cf=id=>cafes.find(c=>c.id===id);
+const avg=c=>{const r=cr(c.id);return r.length?r.reduce((a,x)=>a+x.r,0)/r.length:0};
+const ap=c=>c.m.reduce((a,x)=>a+x[1],0)/c.m.length;
+const stars=n=>"★★★★★".slice(0,Math.round(n))+"☆☆☆☆☆".slice(0,5-Math.round(n));
+const ago=ts=>{const d=Math.floor((Date.now()-ts)/D);return d<1?"today":d+"d ago"};
+const go=h=>{location.hash=h};
+const toast=t=>{const e=$("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2200)};
+const isFav=id=>(favs[me]||[]).includes(id);
+const fmt=t=>{const x=Math.floor(t%24);return (x%12||12)+(x<12?" AM":" PM")};
+const isOpen=c=>{const d=new Date(),h=d.getHours()+d.getMinutes()/60,o=c.h[0],e=c.h[1];return e>o?h>=o&&h<e:h>=o||h<e};
+const openTag=c=>isOpen(c)?'<span class="open">● Open now</span>':'<span class="shut">● Closed</span>';
+const hrs=c=>fmt(c.h[0])+" to "+fmt(c.h[1]);
+const av=(u,big)=>{const x=users[String(u).toLowerCase()];return x&&x.img?`<img class="av${big?" big":""}" src="${x.img}" alt="">`:`<span class="av${big?" big":""}">${esc(String(u)[0]).toUpperCase()}</span>`};
+const vc=id=>(votes[id]||[]).length;
+const siteUrl=()=>location.href.split("#")[0];
+const drawQR=(id,text)=>{const e=$(id);if(e&&window.QRCode){e.innerHTML="";new QRCode(e,{text:text,width:150,height:150})}};
+function pic(file,size,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,size/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7))};i.src=r.result};r.readAsDataURL(file)}
+function actions(r){const m=me&&r.u===me&&String(r.id)[0]==="u";return `<button class="icon sm" onclick="vote('${r.id}')">👍 ${vc(r.id)}</button>`+(m?` <button class="icon sm" onclick="editing='${r.id}';render(true)">Edit</button> <button class="icon sm" onclick="delRev('${r.id}')">Delete</button>`:"")}
+function editForm(r){return `<form class="row" style="display:grid" onsubmit="saveEdit(event,'${r.id}')"><select id="er">${[5,4,3,2,1].map(n=>`<option${n===r.r?" selected":""}>${n}</option>`).join("")}</select><textarea id="et" rows="2" required maxlength="300">${esc(r.t)}</textarea><div><button class="sm">Save</button> <button type="button" class="ghost sm" onclick="editing=null;render(true)">Cancel</button></div></form>`}
+
+/* theme */
+function theme(t){document.documentElement.dataset.theme=t;sv("cr_theme",t)}
+function toggleTheme(){theme(document.documentElement.dataset.theme==="dark"?"light":"dark");nav()}
+theme(ld("cr_theme",null)||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+
+/* nav */
+function nav(){
+  const p=(location.hash.slice(1)||"home").split("/")[0];
+  const L=[["home","Home"],["explore","Explore"],["pick","Pick for me"],["compare","Compare"],["reviews","Reviews"],["board","Leaderboard"]];
+  $("nav").innerHTML='<span class="logo" onclick="go(\'home\')">☕ CafeReview</span>'+
+   L.map(x=>`<a class="${p===x[0]?"on":""}" onclick="go('${x[0]}')">${x[1]}</a>`).join("")+
+   (me?`<a class="${p==="profile"?"on":""}" onclick="go('profile')">👤 ${esc(me)}</a>`:`<a class="${p==="login"||p==="signup"?"on":""}" onclick="go('login')">Login</a>`)+
+   `<button class="icon" onclick="toggleTheme()" title="Switch theme">${document.documentElement.dataset.theme==="dark"?"☀️":"🌙"}</button>`;
+}
+
+/* shared pieces */
+const tagsOf=c=>[...new Set(c.m.map(x=>x[2]))].map(t=>`<span class="tag">${t}</span>`).join("");
+const card=c=>`<div class="card">${c.img?`<img class="cv" src="${c.img}" alt="">`:""}<div class="top"><span class="em">${c.e}</span><button class="heart" onclick="fav(${c.id})" title="Save">${isFav(c.id)?"♥":"♡"}</button></div>
+<h3>${esc(c.n)}</h3><div class="meta">📍 ${esc(c.a)}</div>
+<div><span class="stars">${stars(avg(c))}</span> <span class="meta">${avg(c).toFixed(1)} (${cr(c.id).length})</span></div>
+<div class="meta">Avg price ₹${Math.round(ap(c))}, ${openTag(c)}</div><div>${tagsOf(c)}</div><p class="meta">${esc(c.d)}</p>
+<button onclick="go('cafe/${c.id}')">View details</button></div>`;
+const revRow=(r,showCafe)=>editing===r.id?editForm(r):`<div class="row"><div>${av(r.u)}<b>${esc(r.u)}</b> <span class="stars">${stars(r.r)}</span>${showCafe?` on <a class="l" onclick="go('cafe/${r.c}')">${esc(cf(r.c).n)}</a>`:""}<div>${esc(r.t)}</div><div style="margin-top:4px">${actions(r)}</div></div><span class="meta">${ago(r.ts)}</span></div>`;
+function fav(id){
+  if(!me){toast("Please log in to save cafés");go("login");return}
+  const f=favs[me]||[];favs[me]=f.includes(id)?f.filter(x=>x!==id):f.concat(id);sv("cr_favs",favs);
+  (location.hash.slice(1)||"home").split("/")[0]==="explore"?drawGrid():render(true);
+}
+
+/* pages */
+function home(){
+  const top=cafes.slice().sort((a,b)=>avg(b)-avg(a)).slice(0,3);
+  const latest=all().slice().sort((a,b)=>b.ts-a.ts).slice(0,4);
+  return `<div class="hero"><h1>Find your next favourite café ☕</h1><p>Browse menus, read honest reviews and share your own.</p>
+<div class="s"><input id="hq" placeholder="Search café or area"><button onclick="go('explore'+($('hq').value?'/'+encodeURIComponent($('hq').value):''))">Search</button></div></div>
+<div class="stats"><div class="stat"><b>${cafes.length}</b>Cafés</div><div class="stat"><b>${all().length}</b>Reviews</div><div class="stat"><b>${new Set(all().map(x=>x.u)).size}</b>Reviewers</div></div>
+<h2>Top rated</h2><div class="grid">${top.map(card).join("")}</div>
+<h2 style="margin-top:24px">Latest reviews</h2><div class="panel">${latest.map(r=>revRow(r,1)).join("")}</div>
+<div class="panel" style="text-align:center"><h3>Scan to open CafeReview</h3><div id="hqr"></div><p class="meta">Scan this QR code with your phone camera to open the website.</p></div>${me?"":'<div class="panel" style="text-align:center">Join to write reviews and save favourites. <a class="l" onclick="go(\'signup\')">Create an account</a></div>'}`;
+}
+function explore(q){
+  return `<div class="top"><h1>Explore cafés</h1><button onclick="go('add')">Add a café</button></div><div class="filters">
+<input id="q" value="${esc(q?decodeURIComponent(q):"")}" placeholder="Search café or area" oninput="drawGrid()">
+<select id="price" onchange="drawGrid()"><option value="">Any price</option><option value="100">Avg up to ₹100</option><option value="150">Avg up to ₹150</option><option value="250">Avg up to ₹250</option></select>
+<select id="type" onchange="drawGrid()"><option value="">Any food type</option><option>Veg</option><option>Non Veg</option><option>Beverage</option><option>Dessert</option></select>
+<select id="rating" onchange="drawGrid()"><option value="0">Any rating</option><option value="3">3★ &amp; above</option><option value="4">4★ &amp; above</option></select>
+<select id="sort" onchange="drawGrid()"><option value="r">Top rated</option><option value="p">Lowest price</option><option value="n">Name</option></select></div>
+<p class="meta" id="count"></p><div class="grid" id="grid"></div>`;
+}
+function drawGrid(){
+  const q=$("q").value.toLowerCase(),p=+$("price").value||1e9,t=$("type").value,r=+$("rating").value,s=$("sort").value;
+  const out=cafes.filter(c=>(c.n+" "+c.a).toLowerCase().includes(q)&&ap(c)<=p&&avg(c)>=r&&(!t||c.m.some(x=>x[2]===t)));
+  out.sort((a,b)=>s==="r"?avg(b)-avg(a):s==="p"?ap(a)-ap(b):a.n.localeCompare(b.n));
+  $("count").textContent=out.length+" café(s) found";
+  $("grid").innerHTML=out.length?out.map(card).join(""):'<div class="empty">No cafés match your filters.</div>';
+}
+function cafe(id){
+  const c=cf(+id);if(!c)return home();
+  const rs=cr(c.id).sort((a,b)=>vc(b.id)-vc(a.id)||b.ts-a.ts);
+  return `
+<div class="panel" style="margin-top:14px">${c.img?`<img class="cv" style="height:180px;margin-bottom:10px" src="${c.img}" alt="">`:""}<div class="top"><h1>${c.e} ${esc(c.n)}</h1><button class="heart" onclick="fav(${c.id})">${isFav(c.id)?"♥":"♡"}</button></div>
+<div class="meta">📍 ${esc(c.a)}, ${esc(c.d)}</div><p><span class="stars">${stars(avg(c))}</span> ${avg(c).toFixed(1)} / 5 from ${rs.length} review(s)</p><div class="meta">🕒 ${hrs(c)}, ${openTag(c)}, <a class="l" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.n+" "+c.a)}">View on map</a></div></div>
+<div class="two"><div class="panel"><h3>Menu</h3>${c.m.map(x=>`<div class="row"><span>${esc(x[0])} <span class="tag">${x[2]}</span></span><b>₹${x[1]}</b></div>`).join("")}</div>
+<div class="panel"><h3>Write a review</h3>${me?`<form onsubmit="addReview(event,${c.id})"><select id="rr"><option value="5">5 (Excellent)</option><option value="4">4 (Good)</option><option value="3">3 (Okay)</option><option value="2">2 (Poor)</option><option value="1">1 (Bad)</option></select>
+<textarea id="rt" rows="3" required maxlength="300" placeholder="Your comment"></textarea><button>Submit as ${esc(me)}</button></form>`:`<p class="meta">Please <a class="l" onclick="go('login')">log in</a> or <a class="l" onclick="go('signup')">create an account</a> to review.</p>`}</div></div>
+<div class="panel" style="text-align:center"><h3>QR code for this café</h3><div id="qr"></div><p class="meta">Scan to open ${esc(c.n)} on your phone. Print it for tables so guests can scan and leave a review.</p></div><div class="panel"><h3>Reviews</h3>${rs.length?rs.map(r=>revRow(r,0)).join(""):'<p class="meta">No reviews yet.</p>'}</div>`;
+}
+function reviews(){
+  const rs=all().slice().sort((a,b)=>b.ts-a.ts);
+  return `<h1>All reviews</h1><div class="panel">${rs.map(r=>revRow(r,1)).join("")}</div>`;
+}
+function board(){
+  const med=i=>["🥇","🥈","🥉"][i]||i+1;
+  const cs=cafes.slice().sort((a,b)=>avg(b)-avg(a)||cr(b.id).length-cr(a.id).length);
+  const g={};all().forEach(r=>{(g[r.u]=g[r.u]||[]).push(r.r)});
+  const us=Object.keys(g).map(u=>({u,n:g[u].length,a:g[u].reduce((x,y)=>x+y,0)/g[u].length})).sort((a,b)=>b.n-a.n||b.a-a.a).slice(0,8);
+  return `<h1>Leaderboard 🏆</h1><div class="two"><div class="panel"><h3>Top cafés</h3>${cs.map((c,i)=>`<div class="row"><span class="rank">${med(i)}</span><span style="flex:1"><a class="l" onclick="go('cafe/${c.id}')">${esc(c.n)}</a><div class="meta">${cr(c.id).length} review(s)</div></span><b>${avg(c).toFixed(1)} ★</b></div>`).join("")}</div>
+<div class="panel"><h3>Top reviewers</h3>${us.map((x,i)=>`<div class="row"><span class="rank">${med(i)}</span><span style="flex:1">${esc(x.u)}<div class="meta">avg rating given ${x.a.toFixed(1)}</div></span><b>${x.n} review${x.n>1?"s":""}</b></div>`).join("")}</div></div>`;
+}
+function login(){
+  return `<div class="panel auth"><h2>Welcome back</h2><form onsubmit="doLogin(event)"><input id="lu" placeholder="Username" required><input id="lp" type="password" placeholder="Password" required><div class="err" id="err"></div><button>Log in</button></form>
+<p class="meta">New here? <a class="l" onclick="go('signup')">Create an account</a></p></div>`;
+}
+function signup(){
+  return `<div class="panel auth"><h2>Create account</h2><form onsubmit="doSignup(event)"><input id="su" placeholder="Username (3 to 20 letters or numbers)" required><input id="sp" type="password" placeholder="Password (min 4 characters)" required><input id="sp2" type="password" placeholder="Confirm password" required><div class="err" id="err"></div><button>Sign up</button></form>
+<p class="meta">Already a member? <a class="l" onclick="go('login')">Log in</a></p></div>`;
+}
+function profile(){
+  if(!me){go("login");return ""}
+  const mine=all().filter(r=>r.u===me).sort((a,b)=>b.ts-a.ts),fs=(favs[me]||[]).map(cf).filter(Boolean);
+  return `<div class="top"><div style="display:flex;align-items:center;gap:14px">${av(me,1)}<div><h1>${esc(me)}</h1><label class="l meta" style="cursor:pointer">Change photo<input type="file" accept="image/*" hidden onchange="this.files[0]&&pic(this.files[0],160,d=>{users[me.toLowerCase()].img=d;sv('cr_users',users);render(true)})"></label></div></div><button class="ghost" onclick="logout()">Log out</button></div>
+<div class="stats"><div class="stat"><b>${mine.length}</b>Reviews</div><div class="stat"><b>${fs.length}</b>Saved</div><div class="stat"><b>${mine.length?(mine.reduce((a,r)=>a+r.r,0)/mine.length).toFixed(1):"0"}</b>Avg given</div></div>
+<h2>Saved cafés</h2>${fs.length?`<div class="grid">${fs.map(card).join("")}</div>`:'<div class="panel meta">Tap ♡ on a café to save it here.</div>'}
+<h2 style="margin-top:24px">My reviews</h2><div class="panel">${mine.length?mine.map(r=>revRow(r,1)).join(""):'<span class="meta">You haven’t written any reviews yet.</span>'}</div>`;
+}
+
+function pick(){return `<h1>Pick a café for me 🎯</h1><div class="panel"><form onsubmit="doPick(event)"><select id="pb"><option value="100">Budget up to ₹100</option><option value="150">Budget up to ₹150</option><option value="250" selected>Budget up to ₹250</option><option value="1000">Any budget</option></select><select id="pt"><option value="">Any food type</option><option>Veg</option><option>Non Veg</option><option>Beverage</option><option>Dessert</option></select><label class="meta"><input type="checkbox" id="po" style="width:auto"> Only cafés open right now</label><button>Recommend</button></form></div><div id="pres"></div>`}
+function doPick(e){e.preventDefault();const bd=+$("pb").value,t=$("pt").value,o=$("po").checked;
+ const out=cafes.filter(c=>!o||isOpen(c)).map(c=>({c,s:avg(c)*10+(!t||c.m.some(x=>x[2]===t)?30:0)+(ap(c)<=bd?20:0)})).sort((a,b)=>b.s-a.s).slice(0,3);
+ $("pres").innerHTML=out.length?out.map((x,i)=>`<div class="panel"><div class="top"><h3>${["🥇","🥈","🥉"][i]} ${esc(x.c.n)}</h3><b>${Math.round(x.s)}% match</b></div><div class="bar"><i style="width:${x.s}%"></i></div><p class="meta">${stars(avg(x.c))} ${avg(x.c).toFixed(1)}, Avg ₹${Math.round(ap(x.c))}, ${openTag(x.c)}</p><button onclick="go('cafe/${x.c.id}')">View café</button></div>`).join(""):'<div class="empty">No café is open right now. Try again later.</div>'}
+function compare(){const o=cafes.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("");return `<h1>Compare cafés ⚖️</h1><div class="panel"><div class="filters"><select id="ca" onchange="drawCmp()">${o}</select><select id="cb" onchange="drawCmp()">${o}</select></div><div id="cmp" style="overflow-x:auto"></div></div>`}
+function drawCmp(){const a=cf(+$("ca").value),b=cf(+$("cb").value),ty=c=>[...new Set(c.m.map(x=>x[2]))].join(", ");
+ const rows=[["Area",a.a,b.a],["Rating",avg(a).toFixed(1)+" ★",avg(b).toFixed(1)+" ★",avg(a)-avg(b)],["Reviews",cr(a.id).length,cr(b.id).length,cr(a.id).length-cr(b.id).length],["Avg price","₹"+Math.round(ap(a)),"₹"+Math.round(ap(b)),ap(b)-ap(a)],["Menu items",a.m.length,b.m.length,a.m.length-b.m.length],["Food types",ty(a),ty(b)],["Hours",hrs(a),hrs(b)],["Status",isOpen(a)?"Open now":"Closed",isOpen(b)?"Open now":"Closed"]];
+ $("cmp").innerHTML="<table><tr><th></th><th>"+esc(a.n)+"</th><th>"+esc(b.n)+"</th></tr>"+rows.map(r=>`<tr><td class="meta">${r[0]}</td><td class="${r[3]>0?"win":""}">${esc(r[1])}</td><td class="${r[3]<0?"win":""}">${esc(r[2])}</td></tr>`).join("")+"</table>"}
+function add(){if(!me){toast("Please log in to add a café");go("login");return ""}newImg="";
+ return `<div class="panel auth" style="max-width:520px"><h2>Add a café ☕</h2><form onsubmit="doAdd(event)"><input id="an" placeholder="Café name" required maxlength="40"><input id="aa" placeholder="Area, for example Andheri" required maxlength="30"><input id="ad" placeholder="Short description" required maxlength="100"><div class="filters"><input id="ao" type="number" min="0" max="24" value="9" title="Opens at"><input id="ac" type="number" min="1" max="24" value="22" title="Closes at"></div><p class="meta" style="margin:0">Opening and closing hours use the 24 hour clock, for example 9 and 22.</p><textarea id="am" rows="4" required placeholder="One menu item per line: name, price, type&#10;Cold Coffee, 150, Beverage&#10;Veg Sandwich, 120, Veg"></textarea><p class="meta" style="margin:0">Types: Veg, Non Veg, Beverage or Dessert. Optional cover photo:</p><input type="file" accept="image/*" onchange="this.files[0]&&pic(this.files[0],500,d=>{newImg=d})"><div class="err" id="err"></div><button>Add café</button></form></div>`}
+function doAdd(e){e.preventDefault();
+ const T=s=>{s=s.toLowerCase();return s.includes("non")?"Non Veg":s.includes("bev")?"Beverage":s.includes("des")?"Dessert":"Veg"};
+ const m=$("am").value.split("\n").map(l=>l.split(",").map(x=>x.trim())).filter(p=>p[0]&&+p[1]>0).map(p=>[p[0],Math.round(+p[1]),T(p[2]||"")]),o=+$("ao").value,cl=+$("ac").value;
+ if(!m.length)return err("Add at least one menu item like: Cold Coffee, 150, Beverage");
+ if(!(cl>=1&&cl<=24&&o>=0&&o<=24&&o!==cl))return err("Please check the opening and closing hours");
+ const x={id:Date.now()%1e9,e:"☕",n:$("an").value.trim(),a:$("aa").value.trim(),d:$("ad").value.trim(),m,h:[o,cl],img:newImg,by:me};
+ cafes.push(x);sv("cr_cafes",cafes.filter(c=>c.by));toast("Café added!");go("cafe/"+x.id)}
+function back(){stack.pop();const t=stack.pop()||"home";if((location.hash.slice(1)||"home")===t)render();else go(t)}
+function vote(id){if(!me){toast("Please log in to vote");go("login");return}const v=votes[id]||[];votes[id]=v.includes(me)?v.filter(x=>x!==me):v.concat(me);sv("cr_votes",votes);render(true)}
+function saveEdit(e,id){e.preventDefault();const r=extra.find(x=>x.id===id);r.r=+$("er").value;r.t=$("et").value.trim();sv("cr_reviews",extra);editing=null;toast("Review updated");render(true)}
+function delRev(id){extra=extra.filter(x=>x.id!==id);sv("cr_reviews",extra);toast("Review deleted");render(true)}
+/* actions */
+async function hash(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return s}}
+const err=t=>{$("err").textContent=t};
+async function doSignup(e){
+  e.preventDefault();const u=$("su").value.trim(),p=$("sp").value;
+  if(!/^[A-Za-z0-9]{3,20}$/.test(u))return err("Username: 3 to 20 letters or numbers");
+  if(users[u.toLowerCase()])return err("That username is already taken");
+  if(p.length<4)return err("Password needs at least 4 characters");
+  if(p!==$("sp2").value)return err("Passwords do not match");
+  users[u.toLowerCase()]={n:u,h:await hash(p)};sv("cr_users",users);setMe(u);
+}
+async function doLogin(e){
+  e.preventDefault();const k=$("lu").value.trim().toLowerCase(),x=users[k];
+  if(!x||x.h!==await hash($("lp").value))return err("Wrong username or password");
+  setMe(x.n);
+}
+function setMe(u){me=u;sv("cr_me",me);toast("Welcome, "+u+"!");while(["login","signup"].includes((stack[stack.length-1]||"").split("/")[0]))stack.pop();go(stack.pop()||"profile")}
+function logout(){me=null;sv("cr_me",null);toast("Logged out");go("home");render()}
+function addReview(e,id){
+  e.preventDefault();extra.push({id:"u"+Date.now(),c:id,u:me,r:+$("rr").value,t:$("rt").value.trim(),ts:Date.now()});sv("cr_reviews",extra);toast("Review added!");render(true);
+}
+
+function render(keep){
+  const [p,a]=(location.hash.slice(1)||"home").split("/");
+  const pages={home,explore,reviews,board,login,signup,profile,cafe,pick,compare,add};
+  nav();if(!keep){const r=p+(a?"/"+a:"");if(stack[stack.length-2]===r)stack.pop();else if(stack[stack.length-1]!==r)stack.push(r)}
+  $("app").innerHTML=(p==="home"?"":'<button class="ghost sm" onclick="back()">← Back</button> ')+(pages[p]||home)(a);
+  if(p==="explore")drawGrid();
+  if(p==="compare"){$("cb").selectedIndex=Math.min(1,cafes.length-1);drawCmp()}
+  if(p==="cafe")drawQR("qr",siteUrl()+"#cafe/"+a);
+  if(p==="home")drawQR("hqr",siteUrl());
+  if(!keep)window.scrollTo(0,0);
+}
+addEventListener("hashchange",()=>render());
+render();
+</script>
+</body>
+</html>
